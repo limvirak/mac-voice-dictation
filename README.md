@@ -53,11 +53,14 @@ brew install ollama
 ### 2. Start Ollama and pull a small cleanup model
 
 ```bash
-brew services start ollama        # keeps Ollama running across reboots
 ollama pull gemma3:4b             # fast, multilingual, good at cleanup
 ```
 
 > `gemma3:4b` is a good default (fast, low RAM). For heavier polish try `llama3.1:8b`.
+
+**Make Ollama start automatically** (otherwise cleanup silently falls back to raw text after a reboot — see below):
+- **Ollama desktop app:** click the menu-bar icon → Settings → enable **"Launch at login"**.
+- **Homebrew-installed Ollama:** `brew services start ollama`.
 
 ### 3. Launch FluidVoice and grant permissions
 
@@ -131,7 +134,7 @@ Expected: clean French text with fillers removed, still in French.
 | Model shows "not downloaded" | Make sure you picked **Parakeet TDT v3** specifically (not Flash/v2). Click Download and let it finish. |
 | Can't add a custom cleanup prompt | Switch the active provider off **Fluid-1** to your custom Ollama provider first — the built-in model locks its prompt. |
 | Cleanup translates my text | Add *"Always respond in the SAME language as the input — never translate."* to the prompt. |
-| Cleanup stops working after reboot | Ollama isn't running: `brew services start ollama` (or open the Ollama app). |
+| Dictation works but text isn't cleaned up | Ollama isn't running. FluidVoice falls back to typing the **raw transcription** (a notification can warn you — enable *"Notify when AI Enhancement fails"*). Start Ollama, and set it to launch at login so it survives reboots. |
 | fn key does nothing / triggers macOS dictation | Set **System Settings → Keyboard → Press 🌐 key to → Do Nothing**, and disable macOS Dictation's fn shortcut. |
 
 ---
