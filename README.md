@@ -84,9 +84,9 @@ If you use the **fn key**, stop macOS from grabbing it:
 
 ### 6. Connect the local LLM cleanup ⭐
 
-> **Gotcha:** FluidVoice's built-in "Fluid-1" model *locks its own prompt*. To use a custom cleanup prompt you must switch to a **custom provider** (your Ollama).
+In FluidVoice, **AI Enhancement** has two separate tabs — **AI Providers** (which model runs) and **Advanced Prompts** (what instructions it runs). You set them up independently.
 
-FluidVoice → **Settings → AI Enhancement → Add Custom Provider**:
+**a) Add Ollama as the provider** — FluidVoice → **Settings → AI Enhancement → AI Providers → Add Custom Provider**:
 
 | Field | Value |
 |---|---|
@@ -94,7 +94,27 @@ FluidVoice → **Settings → AI Enhancement → Add Custom Provider**:
 | Model | `gemma3:4b` |
 | API key | *(leave blank — local endpoint)* |
 
-Select this provider as active, then go to **Advanced Prompts**, create a profile, paste the prompt from [`cleanup-prompt.md`](cleanup-prompt.md), and **enable** it.
+Set this Ollama provider as **Active**. It should show a ✓ "Verified" badge.
+
+**b) Choose the prompt** — FluidVoice → **AI Enhancement → Advanced Prompts**.
+
+## How the Ollama prompt works
+
+Once Ollama is your active provider, **every prompt runs through it**. You have two options:
+
+**Option 1 — just use the Built-in Default (recommended).**
+The **Built-in Default** prompt already routes through your Ollama model and is comprehensive: it fixes punctuation, removes filler words, **preserves the input language (never translates)**, and handles self-corrections ("two no wait three" → "three"), number conversion, and emojis. For most people — including English + French dictation — **you don't need a custom prompt at all.** Just confirm the Built-in Default shows your Ollama provider + model underneath it.
+
+**Option 2 — add your own custom prompt.**
+Only if you want different behavior (e.g. app-specific tone, or a stripped-down prompt):
+
+1. **Advanced Prompts → + Add Prompt**.
+2. Paste the text from [`cleanup-prompt.md`](cleanup-prompt.md).
+3. Make sure the prompt is set to use the **Ollama** provider + `gemma3:4b`.
+4. Assign it as your **Primary** prompt (so your main hotkey uses it), or bind it to a specific app under **App Overrides**.
+5. **`Send Custom Prompt Only` toggle:** leave **OFF** to run your prompt *on top of* FluidVoice's built-in dictation instructions (safest); turn **ON** to send *only* your prompt with nothing prepended (full control, but you lose the built-in cleanup rules).
+
+> **Note on the built-in "Fluid-1" model:** FluidVoice's own local Fluid-1 model *locks its prompt* — you can't customize it. Custom prompts only work once you've switched the active provider to Ollama (or another custom provider), which step (a) does.
 
 ---
 
