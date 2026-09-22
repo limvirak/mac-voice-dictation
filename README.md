@@ -100,19 +100,19 @@ Set this Ollama provider as **Active**. It should show a ✓ "Verified" badge.
 
 ## How the Ollama prompt works
 
-Once Ollama is your active provider, **every prompt runs through it**. You have two options:
+Once Ollama is your active provider, **every prompt runs through it** — you just choose *which* prompt.
 
-**Option 1 — just use the Built-in Default (recommended).**
-The **Built-in Default** prompt already routes through your Ollama model and is comprehensive: it fixes punctuation, removes filler words, **preserves the input language (never translates)**, and handles self-corrections ("two no wait three" → "three"), number conversion, and emojis. For most people — including English + French dictation — **you don't need a custom prompt at all.** Just confirm the Built-in Default shows your Ollama provider + model underneath it.
+**Use the tested custom prompt in [`cleanup-prompt.md`](cleanup-prompt.md) — don't rely on the Built-in Default.**
 
-**Option 2 — add your own custom prompt.**
-Only if you want different behavior (e.g. app-specific tone, or a stripped-down prompt):
+⚠️ FluidVoice's **Built-in Default** (and its "suggested" prompts) are surprisingly aggressive with a small local model: they treat everyday words like "no", "actually", and "sorry" as *delete* commands, and some versions **translate French → English** or even **answer** a dictated question instead of transcribing it. If you dictate in more than one language, this will bite you.
 
-1. **Advanced Prompts → + Add Prompt**.
+To set the tested prompt:
+
+1. **Advanced Prompts → + Add Prompt** (or edit your existing custom prompt).
 2. Paste the text from [`cleanup-prompt.md`](cleanup-prompt.md).
-3. Make sure the prompt is set to use the **Ollama** provider + `gemma3:4b`.
+3. Set the prompt's provider to **Ollama** + `gemma3:4b`.
 4. Assign it as your **Primary** prompt (so your main hotkey uses it), or bind it to a specific app under **App Overrides**.
-5. **`Send Custom Prompt Only` toggle:** leave **OFF** to run your prompt *on top of* FluidVoice's built-in dictation instructions (safest); turn **ON** to send *only* your prompt with nothing prepended (full control, but you lose the built-in cleanup rules).
+5. ⭐ Turn **`Send Custom Prompt Only` ON** — this stops FluidVoice prepending its aggressive built-in rules on top of yours. (Leaving it OFF brings the problems back.)
 
 > **Note on the built-in "Fluid-1" model:** FluidVoice's own local Fluid-1 model *locks its prompt* — you can't customize it. Custom prompts only work once you've switched the active provider to Ollama (or another custom provider), which step (a) does.
 
